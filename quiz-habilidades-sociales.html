@@ -254,8 +254,10 @@ const SECTIONS = {
   ie:      'Inteligencia Emocional'
 };
 
+// 25 preguntas: general(7) + escucha(5) + empatia(6) + asertiv(4) + ie(3) = 25
 const questions = [
-  // ── HABILIDADES SOCIALES (7) ─────────────────────────────────────
+
+  // ── HABILIDADES SOCIALES · 7 preguntas ──────────────────────────
   {
     section:'general', type:'Verdadero o Falso', vf:true,
     text:'Las habilidades sociales son innatas: se nace con ellas y no pueden aprenderse.',
@@ -272,7 +274,7 @@ const questions = [
     section:'general', type:'Verdadero o Falso', vf:true,
     text:'La falta de habilidades sociales puede provocar baja autoestima, ansiedad social y aislamiento.',
     correct:'Verdadero',
-    explanation:'Verdadero. El déficit en habilidades sociales afecta al bienestar personal, dificulta crear vínculos sanos y puede repercutir negativamente en el ámbito académico y laboral.'
+    explanation:'Verdadero. El déficit en habilidades sociales afecta al bienestar personal, dificulta crear vínculos sanos y repercute negativamente en el ámbito académico y laboral.'
   },
   {
     section:'general', type:'Opción múltiple',
@@ -299,10 +301,10 @@ const questions = [
     text:'¿En qué teoría se basa el Aprendizaje Estructurado de Goldstein?',
     options:['Teoría del Condicionamiento Clásico de Pavlov','Teoría del Aprendizaje Social de Bandura','Teoría Psicoanalítica de Freud','Teoría Humanista de Rogers'],
     correct:'Teoría del Aprendizaje Social de Bandura',
-    explanation:'Goldstein se apoyó en Bandura, quien sostiene que las habilidades sociales se aprenden mediante la observación, la práctica y el refuerzo. No son innatas.'
+    explanation:'Goldstein se apoyó en Bandura, quien sostiene que las habilidades sociales se aprenden mediante observación, práctica y refuerzo. No son innatas.'
   },
 
-  // ── ESCUCHA ACTIVA (6) ───────────────────────────────────────────
+  // ── ESCUCHA ACTIVA · 5 preguntas ────────────────────────────────
   {
     section:'escucha', type:'Verdadero o Falso', vf:true,
     text:'El concepto de escucha activa fue desarrollado por Carl Rogers en el contexto de la psicoterapia.',
@@ -313,7 +315,7 @@ const questions = [
     section:'escucha', type:'Verdadero o Falso', vf:true,
     text:'En la escucha activa basta con prestar atención a las palabras del otro; el tono y la emoción no son relevantes.',
     correct:'Falso',
-    explanation:'Falso. Hay que atender tres aspectos: lo que se dice (los hechos), cómo se dice (tono, ritmo) y lo que hay detrás (la emoción y la intención del emisor).'
+    explanation:'Falso. Hay que atender tres aspectos: lo que se dice (hechos), cómo se dice (tono, ritmo) y lo que hay detrás (emoción e intención del emisor).'
   },
   {
     section:'escucha', type:'Opción múltiple',
@@ -336,14 +338,8 @@ const questions = [
     correct:'Estar callado sin incomodidad, dando espacio al otro para expresarse',
     explanation:'El silencio activo consiste en mantener presencia y calma mientras el otro habla, sin ansiedad por rellenar el silencio. Es una forma activa de atención, no pasividad.'
   },
-  {
-    section:'escucha', type:'Verdadero o Falso', vf:true,
-    text:'Juzgar al emisor antes de que termine de hablar es una de las barreras de la escucha activa.',
-    correct:'Verdadero',
-    explanation:'Verdadero. Los prejuicios —juzgar antes de escuchar— son una barrera explícita que cierra la posibilidad de comprender realmente al otro.'
-  },
 
-  // ── EMPATÍA (6) ─────────────────────────────────────────────────
+  // ── EMPATÍA · 6 preguntas ────────────────────────────────────────
   {
     section:'empatia', type:'Verdadero o Falso', vf:true,
     text:'Para sentir empatía es necesario haber vivido exactamente la misma situación que el otro.',
@@ -384,7 +380,7 @@ const questions = [
     explanation:'Falso. Eso es "proyección", una barrera de la empatía. La verdadera empatía intenta entender cómo lo vive el otro, no cómo lo viviríamos nosotros.'
   },
 
-  // ── ASERTIVIDAD (4) ─────────────────────────────────────────────
+  // ── ASERTIVIDAD · 4 preguntas ────────────────────────────────────
   {
     section:'asertiv', type:'Verdadero o Falso', vf:true,
     text:'En el estilo pasivo, la persona antepone sus propios deseos a los de los demás.',
@@ -413,7 +409,7 @@ const questions = [
     explanation:'Los derechos asertivos incluyen: decir no, cambiar de opinión, cometer errores, no dar explicaciones de todas tus decisiones, pedir lo que necesitas y ser tratado con respeto.'
   },
 
-  // ── INTELIGENCIA EMOCIONAL (2) ───────────────────────────────────
+  // ── INTELIGENCIA EMOCIONAL · 3 preguntas ────────────────────────
   {
     section:'ie', type:'Verdadero o Falso', vf:true,
     text:'Daniel Goleman fue el primero en definir científicamente la inteligencia emocional, en 1990.',
@@ -433,7 +429,11 @@ const questions = [
     correct:'Automotivación',
     explanation:'La automotivación es la capacidad de mantener el esfuerzo hacia las metas a pesar de las dificultades. Por ejemplo, seguir estudiando después de sacar una mala nota.'
   }
+
 ];
+
+// Verificación en consola
+console.log('Total preguntas:', questions.length); // debe ser 25
 
 let current = 0, score = 0, errors = 0;
 const sectionStats = {};
@@ -526,7 +526,7 @@ function showResult() {
   const pct   = Math.round((score / total) * 100);
 
   document.getElementById('scoreRing').style.setProperty('--pct', pct + '%');
-  document.getElementById('scoreNum').textContent   = `${score}/${total}`;
+  document.getElementById('scoreNum').textContent    = `${score}/${total}`;
   document.getElementById('correctCount').textContent = `✓ ${score} correctas`;
   document.getElementById('wrongCount').textContent   = `✗ ${errors} incorrectas`;
 
